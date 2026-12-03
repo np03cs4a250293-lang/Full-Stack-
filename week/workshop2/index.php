@@ -5,49 +5,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>LearnSpace - Student Learning Platform</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
     <?php
+    require_once 'functions.php';
 
-        $courses= [
-            [
-             "title" => "Programming", 
-             "description" => "Learn programming fundamentals, coding logic and problem-solving skills.", 
-             "image" => "Images/image2.jpg", 
-             "category" => "Language"
-            ],
-            [
-             "title" => "Study Skills", 
-             "description" => "Improve your learning techniques, research skills and time management.", 
-             "image" => "Images/image3.jpg", 
-             "category" => "Documentation"
-            ],
-            [
-             "title" => "Graphic Design", 
-             "description" => "Discover creativity, typography,colors and modern design techniques.", 
-             "image" => "Images/image4.jpg", 
-             "category" => "Creativity"
-            ]                               
-        ];
+    $courses = [
+
+        [
+            "title" => "Programming",
+            "description" => "Learn programming fundamentals, coding logic and problem-solving skills.",
+            "image" => "Images/image2.jpg",
+            "alt" => "Programming and coding on a computer",
+            "category" => [
+                "Name" => "Language",
+                "Level" => "Beginner",
+                "Length" => "6 weeks"
+            ]
+        ],
+
+        [
+            "title" => "Study Skills",
+            "description" => "Improve your learning techniques, research skills and time management.",
+            "image" => "Images/image3.jpg",
+            "alt" => "Student studying and reading notes",
+            "category" => [
+                "Name" => "Documentation",
+                "Level" => "Intermediate",
+                "Length" => "8 weeks"
+            ]
+        ],
+
+        [
+            "title" => "Graphic Design",
+            "description" => "Discover creativity, typography, colors and modern design techniques.",
+            "image" => "Images/image4.jpg",
+            "alt" => "Graphic design and creative artwork",
+            "category" => [
+                "Name" => "Creativity",
+                "Level" => "Beginner",
+                "Length" => "5 weeks"
+            ]
+        ]
+
+    ];
+
+    $beginnerCourses = getCoursesByLevel($courses, "Beginner");
+
+    $courseSummaries = getCourseSummaries($courses);
+
+    $totalWeeks = getTotalWeeks($courses);
+
     ?>
-    <?php foreach ($courses as $course): ?>
-     <article class="course">
-    <img src="<?= $course["image"] ?>">
-    <h3><?= $course["title"] ?></h3>
-    <p><?= $course["description"] ?></p>
-    <span><?= $course["category"] ?></span>
-  </article>
-<?php endforeach; ?>
-
-
-
-
 
     <header id="home">
 
@@ -67,7 +80,6 @@
 
         </nav>
 
-        
         <section class="hero">
 
             <article class="hero-content">
@@ -90,9 +102,7 @@
 
             <figure class="hero-image">
 
-                <img
-                    src="Images/image1.jpg"
-                    alt="Students studying together">
+                <img src="Images/image1.jpg" alt="Students studying together">
 
                 <figcaption>
                     Learn together. Grow together.
@@ -104,11 +114,8 @@
 
     </header>
 
-
-    
     <main>
 
-        
         <section class="section" id="courses">
 
             <section class="section-heading">
@@ -125,83 +132,124 @@
 
             <section class="course-grid">
 
-                
-                <article class="course-card">
+                <?php foreach ($courses as $course): ?>
 
-                    <img
-                        src="Images/image2.jpg">
+                    <article class="course-card">
 
-                    <section class="card-content">
+                        <img
+                            src="<?= $course["image"] ?>"
+                            alt="<?= $course["alt"] ?>">
 
-                        <h3>Programming</h3>
+                        <section class="card-content">
 
-                        <p>
-                            Learn programming fundamentals,
-                            coding logic and problem-solving skills.
-                        </p>
+                            <h3>
+                                <?= $course["title"] ?>
+                            </h3>
 
-                        <a href="https://developer.mozilla.org/en-US/docs/Learn">
-                            Learn More →
-                        </a>
+                            <p>
+                                <?= $course["description"] ?>
+                            </p>
 
-                    </section>
+                            <span>
+                                <?= $course["category"]["Name"] ?>
+                            </span>
 
-                </article>
+                        </section>
 
+                    </article>
 
-                <article class="course-card">
-
-                    <img
-                        src="Images/image3.jpg"
-                        alt="Books and study materials">
-
-                    <section class="card-content">
-
-                        <h3>Study Skills</h3>
-
-                        <p>
-                            Improve your learning techniques,
-                            research skills and time management.
-                        </p>
-
-                        <a href="https://owl.purdue.edu/">
-                            Learn More →
-                        </a>
-
-                    </section>
-
-                </article>
-
-
-                <article class="course-card">
-
-                    <img
-                        src="Images/image4.jpg"
-                        alt="Creative graphic design work">
-
-                    <section class="card-content">
-
-                        <h3>Graphic Design</h3>
-
-                        <p>
-                            Discover creativity, typography,
-                            colors and modern design techniques.
-                        </p>
-
-                        <a href="https://www.canva.com/learn/">
-                            Learn More →
-                        </a>
-
-                    </section>
-
-                </article>
+                <?php endforeach; ?>
 
             </section>
+
+
+            <section class="section-heading filtered-heading">
+
+                <p class="tagline">FILTERED COURSES</p>
+
+                <h2>Beginner Courses</h2>
+
+                <p>
+                    Courses displayed according to the Beginner level.
+                </p>
+
+            </section>
+
+            <section class="course-grid">
+
+                <?php foreach ($beginnerCourses as $course): ?>
+
+                    <article class="course-card">
+
+                        <img
+                            src="<?= $course["image"] ?>"
+                            alt="<?= $course["alt"] ?>">
+
+                        <section class="card-content">
+
+                            <h3>
+                                <?= $course["title"] ?>
+                            </h3>
+
+                            <p>
+                                <?= $course["description"] ?>
+                            </p>
+
+                            <span>
+                                <?= $course["category"]["Name"] ?>
+                            </span>
+
+                        </section>
+
+                    </article>
+
+                <?php endforeach; ?>
+
+                <?php if (empty($beginnerCourses)): ?>
+
+                    <p>No beginner courses found.</p>
+
+                <?php endif; ?>
+
+            </section>
+
+
+            <section class="section-heading summary-heading">
+
+                <p class="tagline">COURSE OVERVIEW</p>
+
+                <h2>Course at a Glance</h2>
+
+                <p>
+                    View all courses and their study durations.
+                </p>
+
+            </section>
+
+            <ul class="course-summary">
+
+                <?php foreach ($courseSummaries as $summary): ?>
+
+                    <li>
+                        <?= $summary ?>
+                    </li>
+
+                <?php endforeach; ?>
+
+            </ul>
+
+
+            <p class="total-weeks">
+
+                Total study time:
+
+                <?= formatDuration($totalWeeks) ?>
+
+            </p>
 
         </section>
 
 
-   
         <section class="section resources" id="resources">
 
             <section class="section-heading">
@@ -226,12 +274,9 @@
                         Read notes and prepare for examinations.
                     </p>
 
-                    <a href="https://openstax.org/">
-                        Explore Notes →
-                    </a>
+                    <a href="https://openstax.org/">Explore Notes →</a>
 
                 </article>
-
 
                 <article class="resource-card">
 
@@ -241,12 +286,9 @@
                         Learn different topics through video lessons.
                     </p>
 
-                    <a href="https://www.khanacademy.org/">
-                        Watch Tutorials →
-                    </a>
+                    <a href="https://www.khanacademy.org/">Watch Tutorials →</a>
 
                 </article>
-
 
                 <article class="resource-card">
 
@@ -256,12 +298,9 @@
                         Practice programming and web development.
                     </p>
 
-                    <a href="https://developer.mozilla.org/">
-                        Start Coding →
-                    </a>
+                    <a href="https://developer.mozilla.org/">Start Coding →</a>
 
                 </article>
-
 
                 <article class="resource-card">
 
@@ -271,9 +310,7 @@
                         Improve academic writing and communication.
                     </p>
 
-                    <a href="https://owl.purdue.edu/">
-                        Read Guides →
-                    </a>
+                    <a href="https://owl.purdue.edu/">Read Guides →</a>
 
                 </article>
 
@@ -282,7 +319,6 @@
         </section>
 
 
-        <!-- Multimedia Section -->
         <section class="section" id="media">
 
             <section class="section-heading">
@@ -299,19 +335,13 @@
 
             <section class="media-grid">
 
-                <!-- Educational Video -->
                 <article class="media-card">
 
                     <h3>Educational Video</h3>
 
-                    <video
-                        controls
-                        width="100%"
-                        poster="Images/image5.jpg">
+                    <video controls width="100%" poster="Images/image5.jpg">
 
-                        <source
-                            src="Video/flower.mp4"
-                            type="video/mp4">
+                        <source src="Video/flower.mp4" type="video/mp4">
 
                         Your browser does not support video.
 
@@ -323,21 +353,15 @@
 
                 </article>
 
-
-                <!-- Audio Learning -->
                 <article class="media-card">
 
                     <h3>Audio Learning</h3>
 
-                    <img
-                        src="Images/image6.jpg"
-                        alt="Audio recording equipment">
+                    <img src="Images/image6.jpg" alt="Audio recording equipment">
 
                     <audio controls>
 
-                        <source
-                            src="Audio/SoundHelix-Song-1.mp3"
-                            type="audio/mpeg">
+                        <source src="Audio/SoundHelix-Song-1.mp3" type="audio/mpeg">
 
                         Your browser does not support audio.
 
@@ -354,7 +378,6 @@
         </section>
 
 
-        <!-- About Section -->
         <section class="about-section" id="about">
 
             <h2>About LearnSpace</h2>
@@ -372,10 +395,8 @@
     </main>
 
 
-    <!-- Sidebar Information -->
     <aside class="sidebar">
 
-        <!-- Announcements -->
         <section class="sidebar-box">
 
             <h2>📢 Announcements</h2>
@@ -403,27 +424,20 @@
         </section>
 
 
-        <!-- Study Checklist -->
         <section class="sidebar-box">
 
             <h2>📅 Study Checklist</h2>
 
             <ul>
-
                 <li>Review lecture notes</li>
-
                 <li>Practice coding</li>
-
                 <li>Read educational articles</li>
-
                 <li>Complete assignments</li>
-
             </ul>
 
         </section>
 
 
-        <!-- Sidebar Image -->
         <figure class="sidebar-image">
 
             <img
@@ -439,12 +453,10 @@
     </aside>
 
 
-    <!-- Footer -->
     <footer>
 
         <section class="footer-content">
 
-            <!-- Footer About -->
             <section>
 
                 <h2>LearnSpace</h2>
@@ -456,27 +468,20 @@
             </section>
 
 
-            <!-- Quick Links -->
             <section>
 
                 <h3>Quick Links</h3>
 
                 <ul>
-
                     <li><a href="#home">Home</a></li>
-
                     <li><a href="#courses">Courses</a></li>
-
                     <li><a href="#resources">Resources</a></li>
-
                     <li><a href="#about">About</a></li>
-
                 </ul>
 
             </section>
 
 
-            <!-- Useful Websites -->
             <section>
 
                 <h3>Useful Websites</h3>
@@ -484,21 +489,15 @@
                 <ul>
 
                     <li>
-                        <a href="https://www.khanacademy.org/">
-                            Khan Academy
-                        </a>
+                        <a href="https://www.khanacademy.org/">Khan Academy</a>
                     </li>
 
                     <li>
-                        <a href="https://www.w3schools.com/">
-                            W3Schools
-                        </a>
+                        <a href="https://www.w3schools.com/">W3Schools</a>
                     </li>
 
                     <li>
-                        <a href="https://developer.mozilla.org/">
-                            MDN Web Docs
-                        </a>
+                        <a href="https://developer.mozilla.org/">MDN Web Docs</a>
                     </li>
 
                 </ul>
@@ -508,11 +507,8 @@
         </section>
 
 
-        <!-- Copyright -->
         <p class="copyright">
-
-            © 2026 LearnSpace. Created for Week 1 Workshop.
-
+            &copy; 2026 LearnSpace. 
         </p>
 
     </footer>
