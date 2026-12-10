@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 10, 2026 at 12:21 PM
+-- Generation Time: Dec 10, 2026 at 12:34 PM
 -- Server version: 11.8.6-MariaDB-5ubuntu0.1 from Ubuntu
 -- PHP Version: 8.5.4
 
@@ -130,40 +130,6 @@ INSERT INTO `LearningResource` (`ResourceID`, `CourseID`, `Title`, `Description`
 (3, 1, 'Coding Resources', 'Practice programming and web development.', 'Coding', 'https://developer.mozilla.org/'),
 (4, NULL, 'Writing Guides', 'Improve academic writing and communication.', 'Guide', 'https://owl.purdue.edu/');
 
--- --------------------------------------------------------
-
---
--- Table structure for table `Products`
---
-
-CREATE TABLE `Products` (
-  `ProductID` int(11) NOT NULL,
-  `ProductName` varchar(100) NOT NULL,
-  `Price` decimal(10,2) NOT NULL,
-  `ProductImage` varchar(255) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
-
---
--- Dumping data for table `Products`
---
-
-INSERT INTO `Products` (`ProductID`, `ProductName`, `Price`, `ProductImage`) VALUES
-(1, 'Wireless Mouse', 850.00, NULL),
-(2, 'USB-C Cable', 350.00, NULL),
-(3, 'Notebook', 120.00, NULL),
-(4, 'Water Bottle', 450.00, NULL),
-(5, 'Desk Lamp', 1200.00, NULL),
-(6, 'Mechanical Keyboard', 4500.00, NULL),
-(7, 'Laptop Stand', 1800.00, NULL),
-(8, 'Ballpoint Pens (Pack of 10)', 150.00, NULL),
-(9, 'Sticky Notes', 90.00, NULL),
-(10, 'A4 Printer Paper', 650.00, NULL),
-(11, 'Backpack', 2500.00, NULL),
-(12, 'Coffee Mug', 300.00, NULL),
-(13, 'Wireless Earbuds', 3200.00, NULL),
-(14, 'Highlighter Set', 220.00, NULL),
-(15, 'Phone Stand', 400.00, NULL);
-
 --
 -- Indexes for dumped tables
 --
@@ -196,12 +162,6 @@ ALTER TABLE `LearningResource`
   ADD KEY `fk_resource_course` (`CourseID`);
 
 --
--- Indexes for table `Products`
---
-ALTER TABLE `Products`
-  ADD PRIMARY KEY (`ProductID`);
-
---
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -228,12 +188,6 @@ ALTER TABLE `CourseCategory`
 --
 ALTER TABLE `LearningResource`
   MODIFY `ResourceID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
-
---
--- AUTO_INCREMENT for table `Products`
---
-ALTER TABLE `Products`
-  MODIFY `ProductID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 -- --------------------------------------------------------
 
